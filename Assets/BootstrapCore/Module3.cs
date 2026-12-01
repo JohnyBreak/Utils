@@ -9,7 +9,6 @@ namespace Summer
     public class Module3 : MonoBehaviour, IExecutableModule
     {
         [Inject] private Module1 _module1;
-        private Promise _promise;
 
         public Promise PreExecute()
         {
@@ -20,10 +19,10 @@ namespace Summer
         {
             Debug.Log("3");
             
-            _promise = new Promise();
-            StartCoroutine(Delay());
+            var promise = new Promise();
+            StartCoroutine(Delay(promise));
             //return Promise.Success();
-            return _promise;
+            return promise;
         }
 
         public Promise PostExecute()
@@ -31,12 +30,12 @@ namespace Summer
             return Promise.Success();
         }
 
-        private IEnumerator Delay()
+        private IEnumerator Delay(Promise promise)
         {
             yield return new WaitForSeconds(5);
             
             Debug.Log("3 complete");
-            _promise.Complete(SummerStatus.Success);
+            promise.Complete(SummerStatus.Success);
         }
     }
 }

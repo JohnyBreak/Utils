@@ -5,37 +5,49 @@ namespace Bootstrap
     public class ModuleDecorator : IExecutableModule, IInitialized
     {
         private readonly IExecutableModule _original;
-        private Promise _promise;
+        private Promise _preExecutedPromise;
+        private Promise _executedPromise;
+        private Promise _postExecutedPromise;
         
         public ModuleDecorator(IExecutableModule original)
         {
             _original = original;
         }
 
-        public Promise PreExecute()// TODO надо ли заводить отдельные промисы под каждый инит
+        public Promise PreExecute()
         {
-            _promise = _original.PreExecute();
-            return _promise;
+            _preExecutedPromise = _original.PreExecute();
+            return _preExecutedPromise;
         }
 
         public Promise Execute()
         {
-            _promise = _original.Execute();
-            return _promise;
+            _executedPromise = _original.Execute();
+            return _executedPromise;
         }
 
         public Promise PostExecute()
         {
-            _promise = _original.PostExecute();
-            return _promise;
+            _postExecutedPromise = _original.PostExecute();
+            return _postExecutedPromise;
         }
 
-        public bool IsInitialized()
+        public bool IsPreExecuted()
         {
-            return _promise.GetStatus() == SummerStatus.Success;
+            return _preExecutedPromise.GetStatus() == SummerStatus.Success;
         }
 
-        public Type GetOriginalType()
+        public bool IsExecuted()
+        {
+            return _executedPromise.GetStatus() == SummerStatus.Success;
+        }
+
+        public bool IsPostExecuted()
+        {
+            return _postExecutedPromise.GetStatus() == SummerStatus.Success;
+        }
+        
+        public Type GetOriginalType()// TODO в декоратор перенести дефинишн
         {
             return _original.GetType();
         }

@@ -9,9 +9,9 @@ using UnityEngine;
 namespace Bootstrap
 {
     /*
-     *sync
+     * sync
      * async
-     *sync
+     * sync
      *
      */
 
@@ -30,7 +30,18 @@ namespace Bootstrap
         Error
     }
 
+    // если начальство говорит "делать мидкор дорого" - не работать с ними
+    // чтобы сделать зарабатывающую игру надо вложиться
+    
     // доделать тесты для зависимостей, начать писать преиниты
+    
+    // сейчас нет возможности обавить клиентские декораторы
+    // приведение типов к моему декоратору мешает
+    
+    // сделать возможность добавить свой метод в цепочку инициализации
+    // например у экзекьют свой ордер 0, у пре -50, у пост 50 и можно вклинить свой интерфейс в эту цепочку, указав ордер
+    // например, у клиентского интерфейса ордер 25, он пойдет между экзекьют и пост
+    
     public class Initializer : IInitializer // TODO сделать аналог preInit, init, postInit
     {
         private readonly int _retryNumber = 3;
@@ -50,11 +61,9 @@ namespace Bootstrap
         private const bool _log = true;
         private const bool _logDependencies = false;
 
-        
         public Initializer(
             List<Type> stages,
-            List<IExecutableModule> modules
-        )
+            List<IExecutableModule> modules)
         {
             _stages = GetStagesMap(stages);
             _sortedModules = modules;
@@ -84,11 +93,24 @@ namespace Bootstrap
         {
             foreach (var module in _sortedModules)
             {
+                while (!IsPreDependenciesReady(module))
+                {
+                    if (module is not ModuleDecorator)
+                    {
+                        throw new SummerModuleException(
+                            $"Нет декоратора ModuleDecorator для {module.GetType()}");
+                    }
+
+                    if (_logDependencies)
+                    {
+                        LogDependencies($"Ждем зависимости модуля {((ModuleDecorator)module).GetOriginalType()}");
+                    }
+                    yield return null;
+                }
+                
                 Log($"PreExecute модуля {((ModuleDecorator)module).GetOriginalType()}");
                 module.PreExecute();
             }
-
-            yield return null;
         }
 
         private IEnumerator Execute()
@@ -109,7 +131,6 @@ namespace Bootstrap
                     }
                     yield return null;
                 }
-
 
                 var statusHolder = new PromiseStatusHolder();
 
@@ -138,11 +159,24 @@ namespace Bootstrap
         {
             foreach (var module in _sortedModules)
             {
+                while (!IsPostDependenciesReady(module))
+                {
+                    if (module is not ModuleDecorator)
+                    {
+                        throw new SummerModuleException(
+                            $"Нет декоратора ModuleDecorator для {module.GetType()}");
+                    }
+
+                    if (_logDependencies)
+                    {
+                        LogDependencies($"Ждем зависимости модуля {((ModuleDecorator)module).GetOriginalType()}");
+                    }
+                    yield return null;
+                }
+                
                 Log($"PostExecute модуля {((ModuleDecorator)module).GetOriginalType()}");
                 module.PostExecute();
             }
-
-            yield return null;
         }
 
         private void Prepare()
@@ -187,7 +221,7 @@ namespace Bootstrap
                     throw new SummerModuleException($"Нет декоратора ModuleDecorator для {dependency}");
                 }
 
-                if (!decorator.IsInitialized())
+                if (!decorator.IsExecuted())
                 {
                     return false;
                 }
@@ -196,25 +230,111 @@ namespace Bootstrap
             return true;
         }
 
-        private IEnumerator PreExecuteModule(IExecutableModule module, int retryNumber, PromiseStatusHolder holder)
+        private bool IsPreDependenciesReady(IExecutableModule module)
         {
-            for (int i = 0; i < retryNumber; i++)
+            if (module is not ModuleDecorator)
             {
-                var promise = module.PreExecute();
+                throw new SummerModuleException($"Нет декоратора ModuleDecorator для {module.GetType()}");
+            }
 
-                var status = promise.GetStatus();
+            var definition = GetDefinition(((ModuleDecorator)module).GetOriginalType());
 
-                if (status != SummerStatus.Error)
+            if (definition.Dependencies == null)
+            {
+                return true;
+            }
+
+            if (definition.Dependencies.Length < 1)
+            {
+                return true;
+            }
+
+            foreach (var dependency in definition.Dependencies)
+            {
+                if (dependency == null)
                 {
-                    holder.Status = promise.GetStatus();
-                    yield break;
+                    throw new SummerModuleException($"В списке зависимостей для {module.GetType()} есть null");
+                }
+
+                if (!_decorators.TryGetValue(dependency, out var decorator))
+                {
+                    throw new SummerModuleException($"Нет декоратора ModuleDecorator для {dependency}");
+                }
+
+                if (!decorator.IsPreExecuted())
+                {
+                    return false;
                 }
             }
 
-            holder.Status = SummerStatus.Error;
+            return true;
         }
+        
+        private bool IsPostDependenciesReady(IExecutableModule module)
+        {
+            if (module is not ModuleDecorator)
+            {
+                throw new SummerModuleException($"Нет декоратора ModuleDecorator для {module.GetType()}");
+            }
 
-        private IEnumerator ExecuteModule(IExecutableModule module, int retryNumber, PromiseStatusHolder holder)
+            var definition = GetDefinition(((ModuleDecorator)module).GetOriginalType());
+
+            if (definition.Dependencies == null)
+            {
+                return true;
+            }
+
+            if (definition.Dependencies.Length < 1)
+            {
+                return true;
+            }
+
+            foreach (var dependency in definition.Dependencies)
+            {
+                if (dependency == null)
+                {
+                    throw new SummerModuleException($"В списке зависимостей для {module.GetType()} есть null");
+                }
+
+                if (!_decorators.TryGetValue(dependency, out var decorator))
+                {
+                    throw new SummerModuleException($"Нет декоратора ModuleDecorator для {dependency}");
+                }
+
+                if (!decorator.IsPostExecuted())
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+        
+        // private IEnumerator PreExecuteModule(
+        //     IExecutableModule module, 
+        //     int retryNumber, 
+        //     PromiseStatusHolder holder)
+        // {
+        //     for (int i = 0; i < retryNumber; i++)
+        //     {
+        //         var promise = module.PreExecute();
+        //
+        //         var status = promise.GetStatus();
+        //
+        //         if (status != SummerStatus.Error)
+        //         {
+        //             holder.Status = promise.GetStatus();
+        //             yield break;
+        //         }
+        //     }
+        //
+        //     holder.Status = SummerStatus.Error;
+        // }
+
+        private IEnumerator ExecuteModule(
+            IExecutableModule module,
+            int retryNumber,
+            PromiseStatusHolder holder)
         {
             for (int i = 0; i < retryNumber; i++)
             {
