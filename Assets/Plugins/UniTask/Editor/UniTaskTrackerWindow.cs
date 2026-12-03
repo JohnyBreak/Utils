@@ -11,6 +11,7 @@ using Cysharp.Threading.Tasks.Internal;
 
 namespace Cysharp.Threading.Tasks.Editor
 {
+    [Obsolete("Obsolete")]
     public class UniTaskTrackerWindow : EditorWindow
     {
         static int interval;
