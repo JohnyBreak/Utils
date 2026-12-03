@@ -1,4 +1,3 @@
-using Common.Utils.Items.Runtime;
 using Common.Utils.WeaponSystem.Runtime;
 using UnityEngine;
 
@@ -24,14 +23,14 @@ namespace Common.Utils.WeaponSystem.Example
             _fireRateValidator = fireRateValidator;
         }
 
-        public void Attack(IItem item)
+        public void Attack(IWeapon weapon)
         {
-            if (!item.TryGetComponent<IShootComponent>(out var shootComponent))
+            if (!weapon.TryGetComponent<IShootComponent>(out var shootComponent))
             {
                 return;
             }
             
-            if (!item.TryGetComponent<BulletMagazine>(out var magazineComponent))
+            if (!weapon.TryGetComponent<BulletMagazine>(out var magazineComponent))
             {
                 return;
             }

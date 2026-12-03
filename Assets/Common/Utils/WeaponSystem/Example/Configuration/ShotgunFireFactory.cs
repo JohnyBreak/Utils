@@ -1,11 +1,10 @@
-using Common.Utils.Items.Runtime.Components;
 using Common.Utils.WeaponSystem.Runtime;
 
 namespace Common.Utils.WeaponSystem.Example
 {
     public class ShotgunFireFactory : IComponentFactory
     {
-        public IItemComponent Create(WeaponComponentConfig c, BuildContext ctx)
+        public IWeaponComponent Create(WeaponComponentConfig c, BuildContext ctx)
         {
             var cfg = (ShotgunFireConfig)c;
             //var rate   = ctx.Resolve("fireRate", cfg.FireRate, cfg.Id);

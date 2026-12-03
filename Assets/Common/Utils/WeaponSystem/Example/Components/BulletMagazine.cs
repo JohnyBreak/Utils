@@ -1,9 +1,8 @@
-using Common.Utils.Items.Runtime.Components;
 using Common.Utils.WeaponSystem.Runtime;
 
 namespace Common.Utils.WeaponSystem.Example
 {
-    public class BulletMagazine : IItemComponent
+    public class BulletMagazine : IWeaponComponent
     {
         private readonly BulletDefinition _definition;
         private readonly int _capacity;

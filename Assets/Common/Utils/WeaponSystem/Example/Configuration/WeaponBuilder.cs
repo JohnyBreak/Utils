@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Common.Utils.Items.Runtime;
-using Common.Utils.Items.Runtime.Components;
 using Common.Utils.WeaponSystem.Runtime;
 using UnityEngine;
 
@@ -17,10 +15,10 @@ namespace Common.Utils.WeaponSystem.Example
             return this;
         }
 
-        public Item Build(WeaponConfig config)
+        public IWeapon Build(WeaponConfig config)
         {
             var ctx = new BuildContext(config);
-            var components = new List<IItemComponent>();
+            var components = new List<IWeaponComponent>();
 
             foreach (var cfg in ctx.AllComponents())
             {
@@ -34,7 +32,7 @@ namespace Common.Utils.WeaponSystem.Example
                 }
             }
 
-            return new Item(components);
+            return new Weapon(components);
         }
     }
 }

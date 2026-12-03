@@ -1,21 +1,20 @@
 using System;
-using Common.Utils.Items.Runtime;
 using Common.Utils.WeaponSystem.Runtime;
 
 namespace Common.Utils.Equipment.Runtime
 {
     public class Equipment : IWeaponEquipment
     {
-        public event Action<IItem> WeaponEquippedEvent;
+        public event Action<IWeapon> WeaponEquippedEvent;
         
-        private IItem _currentWeapon;
+        private IWeapon _currentWeapon;
 
-        public IItem GetCurrentWeapon()
+        public IWeapon GetCurrentWeapon()
         {
             return _currentWeapon;
         }
         
-        public void EquipWeapon(IItem weapon)
+        public void EquipWeapon(IWeapon weapon)
         {
             if (!weapon.HasComponent<IWeaponComponent>())
             {

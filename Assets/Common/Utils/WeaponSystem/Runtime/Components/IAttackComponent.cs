@@ -1,8 +1,6 @@
-using Common.Utils.Items.Runtime.Components;
-
 namespace Common.Utils.WeaponSystem.Runtime
 {
-    public interface IAttackComponent : IItemComponent
+    public interface IAttackComponent : IWeaponComponent
     {
         
     }

@@ -1,5 +1,4 @@
 using System.Collections;
-using Common.Utils.Items.Runtime;
 using Common.Utils.WeaponSystem.Runtime;
 using UnityEngine;
 
@@ -23,15 +22,15 @@ namespace Common.Utils.WeaponSystem.Example
             _fireRateValidator = fireRateValidator;
         }
 
-        public void Attack(IItem item)
+        public void Attack(IWeapon weapon)
         {
-            if (!item.HasComponent<IShootComponent>())
+            if (!weapon.HasComponent<IShootComponent>())
             {
                 return;
             }
             
             Stop();
-            _coroutine = _coroutineProvider.StartCoroutine(ShootRoutine(item));
+            _coroutine = _coroutineProvider.StartCoroutine(ShootRoutine(weapon));
         }
 
         public void Stop()
@@ -42,12 +41,11 @@ namespace Common.Utils.WeaponSystem.Example
             }
         }
         
-        private IEnumerator ShootRoutine(IItem item) 
+        private IEnumerator ShootRoutine(IWeapon weapon) 
         {
             //TODO можно закэшировать для оптимизации
             // подписаться на смену оружия и кэшировать на смене
             
-            var weapon = item;
             if (!weapon.TryGetComponent<IShootComponent>(out var shootComponent))
             {
                 yield break;

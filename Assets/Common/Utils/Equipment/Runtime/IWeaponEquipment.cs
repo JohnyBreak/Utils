@@ -1,12 +1,12 @@
 using System;
-using Common.Utils.Items.Runtime;
+using Common.Utils.WeaponSystem.Runtime;
 
 namespace Common.Utils.Equipment.Runtime
 {
     public interface IWeaponEquipment
     {
-        event Action<IItem> WeaponEquippedEvent;
-        void EquipWeapon(IItem weapon);
-        IItem GetCurrentWeapon();
+        event Action<IWeapon> WeaponEquippedEvent;
+        void EquipWeapon(IWeapon weapon);
+        IWeapon GetCurrentWeapon();
     }
 }

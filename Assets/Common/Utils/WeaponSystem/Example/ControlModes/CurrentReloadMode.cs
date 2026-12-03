@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Common.Utils.Items.Runtime;
 using Common.Utils.WeaponSystem.Runtime;
 using UnityEngine;
 
@@ -16,9 +15,9 @@ namespace Common.Utils.WeaponSystem.Example
             _map = map;
         }
 
-        public void Fire(IItem item)
+        public void Fire(IWeapon weapon)
         {
-            if (!item.TryGetComponent<IReloadComponent>(out var component))
+            if (!weapon.TryGetComponent<IReloadComponent>(out var component))
             {
                 return;
             }

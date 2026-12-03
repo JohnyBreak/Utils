@@ -1,18 +1,17 @@
-using Common.Utils.Items.Runtime;
 using Common.Utils.WeaponSystem.Runtime;
 
 namespace Common.Utils.WeaponSystem.Example
 {
     public class BulletReloadStrategy : IReloadStrategy
     {
-        public void Reload(IItem item)
+        public void Reload(IWeapon weapon)
         {
-            if (!item.HasComponent<IReloadComponent>())
+            if (!weapon.HasComponent<IReloadComponent>())
             {
                 return;
             }
             
-            if (!item.TryGetComponent<BulletMagazine>(out var magComponent))
+            if (!weapon.TryGetComponent<BulletMagazine>(out var magComponent))
             {
                 return;
             }

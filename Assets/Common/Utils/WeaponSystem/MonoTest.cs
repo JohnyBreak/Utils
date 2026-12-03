@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Common.Utils.BulletSystem.Example;
 using Common.Utils.BulletSystem.Runtime;
 using Common.Utils.Equipment.Runtime;
-using Common.Utils.Items.Runtime;
+using Common.Utils.WeaponSystem.Example;
 using Common.Utils.WeaponSystem.Runtime;
 using UnityEngine;
 
@@ -19,7 +19,7 @@ using UnityEngine;
 
 // нужен конфиг и билдер с апи "дай мне оружие, вот тебе конфиг"
 
-namespace Common.Utils.WeaponSystem.Example
+namespace Common.Utils.WeaponSystem
 {
     public class MonoTest : MonoBehaviour
     {
@@ -38,9 +38,9 @@ namespace Common.Utils.WeaponSystem.Example
         private IInputAdapter _inputAdapter;
         private IWeaponEquipment _equipment = new Equipment.Runtime.Equipment();
         private WeaponChangeMediator _weaponChangeMediator;
-        private IItem _pistol;
-        private IItem _uzi;
-        private IItem _shotgun;
+        private IWeapon _pistol;
+        private IWeapon _uzi;
+        private IWeapon _shotgun;
         
         private void Start()
         {

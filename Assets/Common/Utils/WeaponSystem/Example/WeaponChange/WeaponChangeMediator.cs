@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Common.Utils.Equipment.Runtime;
-using Common.Utils.Items.Runtime;
 using Common.Utils.WeaponSystem.Runtime;
 
 namespace Common.Utils.WeaponSystem.Example
@@ -21,7 +20,7 @@ namespace Common.Utils.WeaponSystem.Example
             _equipment.WeaponEquippedEvent += OnWeaponChanged;
         }
         
-        private void OnWeaponChanged(IItem weapon)
+        private void OnWeaponChanged(IWeapon weapon)
         {
             if (!weapon.HasComponent<IWeaponComponent>())
             {
