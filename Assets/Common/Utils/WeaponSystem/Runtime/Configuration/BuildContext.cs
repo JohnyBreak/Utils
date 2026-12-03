@@ -2,8 +2,6 @@ using System.Collections.Generic;
 
 namespace Common.Utils.WeaponSystem.Runtime.Configuration
 {
-    using System.Collections.Generic;
-
     public class BuildContext
     {
         //private readonly List<StatModifier> _modifiers = new();

@@ -1,4 +1,4 @@
-namespace Common.Utils.WeaponSystem.Example.Strategies
+namespace Common.Utils.WeaponSystem.Example
 {
     public interface IFireRateValidator
     {

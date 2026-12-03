@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Common.Utils.WeaponSystem.Runtime.Helpers
 {
-    public interface IshootPositionProvider
+    public interface IShootPositionProvider
     {
         Vector3 Get();
     }

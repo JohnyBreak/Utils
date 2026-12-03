@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Common.Utils.WeaponSystem.Example.Strategies
+namespace Common.Utils.WeaponSystem.Example
 {
     public class FireRateValidator : IFireRateValidator
     {

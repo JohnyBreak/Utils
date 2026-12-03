@@ -1,5 +1,5 @@
-using Common.Utils.BulletSystem.Runtime;
 using Common.Utils.Items.Runtime;
+using Common.Utils.WeaponSystem.Example.Components;
 using Common.Utils.WeaponSystem.Runtime;
 using Common.Utils.WeaponSystem.Runtime.AttackStrategies;
 using Common.Utils.WeaponSystem.Runtime.Components;
@@ -13,14 +13,14 @@ namespace Common.Utils.WeaponSystem.Example.Strategies
     {
         private readonly IShootAdapter _adapter;
         private readonly IAimDirection _aimDirection;
-        private readonly IshootPositionProvider _positionProvider;
+        private readonly IShootPositionProvider _positionProvider;
         private readonly IFireRateValidator _fireRateValidator;
         private readonly System.Random _rng = new();
         private float _lastShotTime = -999;
         public ShotgunShootStrategy(
             IShootAdapter adapter,
             IAimDirection aimDirection,
-            IshootPositionProvider positionProvider,
+            IShootPositionProvider positionProvider,
             IFireRateValidator fireRateValidator)
         {
             _adapter = adapter;

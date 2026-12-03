@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using Common.Utils.BulletSystem.External;
 using Common.Utils.BulletSystem.Runtime;
 using Common.Utils.BulletSystem.Runtime.BulletProvider;
-using Common.Utils.BulletSystem.Runtime.CollisionStrategies;
-using Common.Utils.BulletSystem.Runtime.DamageStrategies;
-using Common.Utils.BulletSystem.Runtime.MoveStrategies;
 using Common.Utils.Equipment.Runtime;
 using Common.Utils.Items.Runtime;
-using Common.Utils.Items.Runtime.Components;
 using Common.Utils.WeaponSystem.Example.AttackControlModes;
+using Common.Utils.WeaponSystem.Example.Components;
+using Common.Utils.WeaponSystem.Example.Configuration;
+using Common.Utils.WeaponSystem.Example.ControlModes;
+using Common.Utils.WeaponSystem.Example.Helpers;
 using Common.Utils.WeaponSystem.Example.ReloadControlMode;
 using Common.Utils.WeaponSystem.Example.Strategies;
 using Common.Utils.WeaponSystem.Example.WeaponChange;
+using Common.Utils.WeaponSystem.Runtime;
 using Common.Utils.WeaponSystem.Runtime.AttackControlMode;
 using Common.Utils.WeaponSystem.Runtime.AttackStrategies;
-using Common.Utils.WeaponSystem.Runtime.Components;
 using Common.Utils.WeaponSystem.Runtime.Configuration;
 using Common.Utils.WeaponSystem.Runtime.Helpers;
 using Common.Utils.WeaponSystem.Runtime.MediatorAdapters;
@@ -33,7 +33,7 @@ using UnityEngine;
 // смена типа стрельбы: с полуавтомата на атомат, например как тек-9 или глок
 // третья итерация: визуал, менять шкурки стволов
 
-// нужен конфиг и билдер с апи "дай мне пушку, вот тебе конфиг"
+// нужен конфиг и билдер с апи "дай мне оружие, вот тебе конфиг"
 
 namespace Common.Utils.WeaponSystem.Example.Test
 {
@@ -47,8 +47,6 @@ namespace Common.Utils.WeaponSystem.Example.Test
         [SerializeField] private WeaponView _weaponView;
         [SerializeField] private BulletView _bulletView;
         [SerializeField] private Transform _cameraT;
-        [SerializeField] private float _pistolFireRate = 0.2f;
-        [SerializeField] private float _uziFireRate = 0.1f;
         
         private IBulletSystem _bulletSystem;
         private IBulletsBehaviour _bulletsBehaviour;
@@ -64,9 +62,9 @@ namespace Common.Utils.WeaponSystem.Example.Test
         {
             _inputAdapter = _input;
             
-            var viewsMap = new Dictionary<BulletType, BulletView>()
+            var viewsMap = new Dictionary<BulletSystem.Runtime.BulletType, BulletView>()
             {
-                { BulletType.Simple, _bulletView }
+                { BulletSystem.Runtime.BulletType.Simple, _bulletView }
             };
             
             IBulletProvider provider = new BulletProvider(viewsMap);
@@ -86,7 +84,7 @@ namespace Common.Utils.WeaponSystem.Example.Test
 
             IAimDirection aimDirection = new AimDirection(_cameraT);
             IReloadStrategy reloadStrategy = new BulletReloadStrategy();
-            IshootPositionProvider shootPositionProvider = new ShootPositionProvider(_weaponView);
+            IShootPositionProvider shootPositionProvider = new ShootPositionProvider(_weaponView);
 
             var fireRateValidator = new FireRateValidator();
             
@@ -98,7 +96,7 @@ namespace Common.Utils.WeaponSystem.Example.Test
             
             IStoppableAttackStrategy autoStrategy = new AutoBulletShootStrategy(
                 shootStrategy,
-                _bulletView,
+                this,
                 fireRateValidator);
             
             IAttackStrategy shotgunStrategy = new ShotgunShootStrategy(
@@ -107,13 +105,6 @@ namespace Common.Utils.WeaponSystem.Example.Test
                 shootPositionProvider,
                 fireRateValidator);
             
-            BulletDefinition definition = new BulletDefinition(BulletType.Simple, 100, 15, 15);
-            BulletDefinition shotgunBarrelDefinition = new BulletDefinition(
-                BulletType.Simple, 
-                100, 
-                15, 
-                5);
-
             var attackersMap = new Dictionary<Type, IAttackControlMode>()
             {
                 {typeof(SingleClickShootComponent), new ClickAttackControlMode(
@@ -162,33 +153,6 @@ namespace Common.Utils.WeaponSystem.Example.Test
             _pistol = weaponBuilder.Build(_pistolConfig);
             _uzi = weaponBuilder.Build(_uziConfig);
             _shotgun = weaponBuilder.Build(_shotgunConfig);
-            
-            // _pistol = new Item(
-            //     new List<IItemComponent>()
-            //     {
-            //         new GunComponent(),
-            //         new SingleClickShootComponent(_pistolFireRate),
-            //         new SimpleReloadComponent(),
-            //         new BulletMagazine(definition, 10)
-            //     });
-            //
-            // _uzi = new Item(
-            //     new List<IItemComponent>()
-            //     {
-            //         new GunComponent(),
-            //         new HoldShootComponent(_uziFireRate),
-            //         new SimpleReloadComponent(),
-            //         new BulletMagazine(definition, 45)
-            //     });
-            //
-            // _shotgun = new Item(
-            //     new List<IItemComponent>()
-            //     {
-            //         new GunComponent(),
-            //         new ShotgunShootComponent(15, _pistolFireRate, 15),
-            //         new SimpleReloadComponent(),
-            //         new BulletMagazine(shotgunBarrelDefinition, 4)
-            //     });
         }
 
         private void Update()

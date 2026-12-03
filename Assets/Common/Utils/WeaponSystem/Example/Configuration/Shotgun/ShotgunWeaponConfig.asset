@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Common.Utils.WeaponSystem.Runtime.Configuration.WeaponConfig
   Components:
   - {fileID: 11400000, guid: 56a5d6e4d02ccb147bb322f6db119696, type: 2}
-  - {fileID: 11400000, guid: 618e62dd75c39c1499f409100bbc3043, type: 2}
-  - {fileID: 11400000, guid: 2d0a4ed607bab374b9864b26ad0891aa, type: 2}
-  - {fileID: 11400000, guid: d64c5514d3b30a8478ec135306eca0bb, type: 2}
+  - {fileID: 11400000, guid: a547fbce8d4d64d4ba3e72d39900ff27, type: 2}
+  - {fileID: 11400000, guid: 5f73450e3870c9345a58eb0078a54f70, type: 2}
+  - {fileID: 11400000, guid: 889ea73d338a44547b12bb54eb355bbc, type: 2}
