@@ -1,6 +1,6 @@
 using System;
 using Common.Utils.Items.Runtime;
-using Common.Utils.WeaponSystem.Runtime.Components;
+using Common.Utils.WeaponSystem.Runtime;
 
 namespace Common.Utils.Equipment.Runtime
 {

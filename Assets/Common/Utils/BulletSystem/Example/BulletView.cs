@@ -1,7 +1,7 @@
 using Common.Utils.BulletSystem.Runtime;
 using UnityEngine;
 
-namespace Common.Utils.BulletSystem.External
+namespace Common.Utils.BulletSystem.Example
 {
     public class BulletView : MonoBehaviour, IBulletView
     {

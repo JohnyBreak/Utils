@@ -1,6 +1,6 @@
 using Common.Utils.Items.Runtime;
 
-namespace Common.Utils.WeaponSystem.Runtime.AttackStrategies
+namespace Common.Utils.WeaponSystem.Runtime
 {
     public interface IAttackStrategy
     {

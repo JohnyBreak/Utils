@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using Common.Utils.Items.Runtime;
 using Common.Utils.Items.Runtime.Components;
-using Common.Utils.WeaponSystem.Runtime.Configuration;
+using Common.Utils.WeaponSystem.Runtime;
 using UnityEngine;
 
-namespace Common.Utils.WeaponSystem.Example.Configuration
+namespace Common.Utils.WeaponSystem.Example
 {
     public class WeaponBuilder
     {

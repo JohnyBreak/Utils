@@ -1,11 +1,7 @@
 using Common.Utils.Items.Runtime.Components;
-using Common.Utils.WeaponSystem.Example.Components;
 using Common.Utils.WeaponSystem.Runtime;
-using Common.Utils.WeaponSystem.Runtime.Components;
-using Common.Utils.WeaponSystem.Runtime.Configuration;
-using Common.Utils.WeaponSystem.Runtime.Exceptions;
 
-namespace Common.Utils.WeaponSystem.Example.Configuration
+namespace Common.Utils.WeaponSystem.Example
 {
     public class BulletMagazineFactory : IComponentFactory
     {

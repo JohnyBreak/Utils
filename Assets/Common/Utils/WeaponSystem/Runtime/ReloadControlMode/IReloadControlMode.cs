@@ -1,4 +1,4 @@
-namespace Common.Utils.WeaponSystem.Runtime.ReloadControlMode
+namespace Common.Utils.WeaponSystem.Runtime
 {
     public interface IReloadControlMode
     {

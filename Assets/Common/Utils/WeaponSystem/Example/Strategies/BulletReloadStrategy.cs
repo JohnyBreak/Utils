@@ -1,10 +1,7 @@
 using Common.Utils.Items.Runtime;
-using Common.Utils.WeaponSystem.Example.Components;
 using Common.Utils.WeaponSystem.Runtime;
-using Common.Utils.WeaponSystem.Runtime.Components;
-using Common.Utils.WeaponSystem.Runtime.ReloadStrategies;
 
-namespace Common.Utils.WeaponSystem.Example.Strategies
+namespace Common.Utils.WeaponSystem.Example
 {
     public class BulletReloadStrategy : IReloadStrategy
     {

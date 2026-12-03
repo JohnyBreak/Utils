@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
 using Common.Utils.BulletSystem.Runtime;
-using Common.Utils.BulletSystem.Runtime.BulletProvider;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Common.Utils.BulletSystem.External
+namespace Common.Utils.BulletSystem.Example
 {
     public class BulletProvider : IBulletProvider
     {

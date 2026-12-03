@@ -1,10 +1,9 @@
 using System.Collections;
 using Common.Utils.Items.Runtime;
-using Common.Utils.WeaponSystem.Runtime.AttackStrategies;
-using Common.Utils.WeaponSystem.Runtime.Components;
+using Common.Utils.WeaponSystem.Runtime;
 using UnityEngine;
 
-namespace Common.Utils.WeaponSystem.Example.Strategies
+namespace Common.Utils.WeaponSystem.Example
 {
     public class AutoBulletShootStrategy : IStoppableAttackStrategy
     {

@@ -1,6 +1,6 @@
 using Common.Utils.Items.Runtime;
 
-namespace Common.Utils.WeaponSystem.Runtime.ReloadStrategies
+namespace Common.Utils.WeaponSystem.Runtime
 {
     public interface IReloadStrategy
     {

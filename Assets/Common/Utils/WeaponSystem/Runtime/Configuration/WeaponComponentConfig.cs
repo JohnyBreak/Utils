@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Common.Utils.WeaponSystem.Runtime.Configuration
+namespace Common.Utils.WeaponSystem.Runtime
 {
     [Serializable]
     public abstract class WeaponComponentConfig : ScriptableObject

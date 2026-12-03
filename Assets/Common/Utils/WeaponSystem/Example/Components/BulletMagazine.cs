@@ -1,7 +1,7 @@
 using Common.Utils.Items.Runtime.Components;
 using Common.Utils.WeaponSystem.Runtime;
 
-namespace Common.Utils.WeaponSystem.Example.Components
+namespace Common.Utils.WeaponSystem.Example
 {
     public class BulletMagazine : IItemComponent
     {

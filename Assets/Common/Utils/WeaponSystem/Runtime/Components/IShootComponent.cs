@@ -1,4 +1,4 @@
-namespace Common.Utils.WeaponSystem.Runtime.Components
+namespace Common.Utils.WeaponSystem.Runtime
 {
     public interface IShootComponent : IAttackComponent
     {

@@ -2,11 +2,9 @@ using System;
 using System.Collections.Generic;
 using Common.Utils.Items.Runtime;
 using Common.Utils.WeaponSystem.Runtime;
-using Common.Utils.WeaponSystem.Runtime.Components;
-using Common.Utils.WeaponSystem.Runtime.ReloadControlMode;
 using UnityEngine;
 
-namespace Common.Utils.WeaponSystem.Example.ControlModes
+namespace Common.Utils.WeaponSystem.Example
 {
     public class CurrentReloadMode : IWeaponChangeListener
     {

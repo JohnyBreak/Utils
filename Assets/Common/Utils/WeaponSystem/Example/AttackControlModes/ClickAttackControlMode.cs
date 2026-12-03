@@ -1,9 +1,8 @@
 using System;
 using Common.Utils.Equipment.Runtime;
-using Common.Utils.WeaponSystem.Runtime.AttackControlMode;
-using Common.Utils.WeaponSystem.Runtime.AttackStrategies;
+using Common.Utils.WeaponSystem.Runtime;
 
-namespace Common.Utils.WeaponSystem.Example.AttackControlModes
+namespace Common.Utils.WeaponSystem.Example
 {
     public class ClickAttackControlMode : IAttackControlMode, IDisposable
     {

@@ -1,6 +1,6 @@
 using System;
 
-namespace Common.Utils.WeaponSystem.Runtime.Exceptions
+namespace Common.Utils.WeaponSystem.Runtime
 {
     public class WeaponSystemException : Exception
     {

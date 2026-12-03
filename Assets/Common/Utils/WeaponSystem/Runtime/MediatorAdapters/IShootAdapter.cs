@@ -1,4 +1,4 @@
-namespace Common.Utils.WeaponSystem.Runtime.MediatorAdapters
+namespace Common.Utils.WeaponSystem.Runtime
 {
     public interface IShootAdapter
     {

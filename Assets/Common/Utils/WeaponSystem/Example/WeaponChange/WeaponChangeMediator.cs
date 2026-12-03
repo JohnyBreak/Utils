@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using Common.Utils.Equipment.Runtime;
 using Common.Utils.Items.Runtime;
 using Common.Utils.WeaponSystem.Runtime;
-using Common.Utils.WeaponSystem.Runtime.Components;
 
-namespace Common.Utils.WeaponSystem.Example.WeaponChange
+namespace Common.Utils.WeaponSystem.Example
 {
     public class WeaponChangeMediator : IDisposable
     {

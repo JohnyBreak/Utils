@@ -1,8 +1,7 @@
 using Common.Utils.WeaponSystem.Runtime;
-using Common.Utils.WeaponSystem.Runtime.Helpers;
 using UnityEngine;
 
-namespace Common.Utils.WeaponSystem.Example.Helpers
+namespace Common.Utils.WeaponSystem.Example
 {
     public class ShootPositionProvider : IShootPositionProvider
     {

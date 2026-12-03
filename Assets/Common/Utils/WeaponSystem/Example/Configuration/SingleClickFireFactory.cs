@@ -1,9 +1,7 @@
 using Common.Utils.Items.Runtime.Components;
-using Common.Utils.WeaponSystem.Example.Components;
-using Common.Utils.WeaponSystem.Runtime.Components;
-using Common.Utils.WeaponSystem.Runtime.Configuration;
+using Common.Utils.WeaponSystem.Runtime;
 
-namespace Common.Utils.WeaponSystem.Example.Configuration
+namespace Common.Utils.WeaponSystem.Example
 {
     public class SingleClickFireFactory : IComponentFactory
     {

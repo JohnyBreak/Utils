@@ -1,9 +1,8 @@
 using System.Collections.Generic;
 using Common.Utils.BulletSystem.Runtime;
-using Common.Utils.BulletSystem.Runtime.DamageStrategies;
 using UnityEngine;
 
-namespace Common.Utils.BulletSystem.External
+namespace Common.Utils.BulletSystem.Example
 {
     public class DamageStrategyDecorator : IBulletDamageDeliveryStrategy
     {

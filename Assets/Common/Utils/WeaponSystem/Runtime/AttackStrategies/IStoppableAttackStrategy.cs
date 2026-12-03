@@ -1,4 +1,4 @@
-namespace Common.Utils.WeaponSystem.Runtime.AttackStrategies
+namespace Common.Utils.WeaponSystem.Runtime
 {
     public interface IStoppableAttackStrategy : IAttackStrategy
     {

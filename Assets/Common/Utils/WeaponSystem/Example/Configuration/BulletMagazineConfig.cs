@@ -1,8 +1,8 @@
 using Common.Utils.BulletSystem.Runtime;
-using Common.Utils.WeaponSystem.Runtime.Configuration;
+using Common.Utils.WeaponSystem.Runtime;
 using UnityEngine;
 
-namespace Common.Utils.WeaponSystem.Example.Configuration
+namespace Common.Utils.WeaponSystem.Example
 {
     [CreateAssetMenu(menuName = "Weapons/Components/BulletMagazineConfig", fileName = "BulletMagazineConfig")]
     public class BulletMagazineConfig : WeaponComponentConfig

@@ -1,8 +1,7 @@
 using Common.Utils.Equipment.Runtime;
-using Common.Utils.WeaponSystem.Runtime.ReloadControlMode;
-using Common.Utils.WeaponSystem.Runtime.ReloadStrategies;
+using Common.Utils.WeaponSystem.Runtime;
 
-namespace Common.Utils.WeaponSystem.Example.ReloadControlMode
+namespace Common.Utils.WeaponSystem.Example
 {
     public class ClickReloadControlMode : IReloadControlMode
     {

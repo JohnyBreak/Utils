@@ -1,4 +1,4 @@
-namespace Common.Utils.WeaponSystem.Runtime.AttackControlMode
+namespace Common.Utils.WeaponSystem.Runtime
 {
     public interface IAttackControlMode
     {

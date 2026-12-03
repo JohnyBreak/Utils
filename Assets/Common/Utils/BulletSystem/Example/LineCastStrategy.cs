@@ -1,8 +1,7 @@
 using Common.Utils.BulletSystem.Runtime;
-using Common.Utils.BulletSystem.Runtime.CollisionStrategies;
 using UnityEngine;
 
-namespace Common.Utils.BulletSystem.External
+namespace Common.Utils.BulletSystem.Example
 {
     public class LineCastStrategy : IBulletCollisionStrategy
     {

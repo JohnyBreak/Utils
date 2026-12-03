@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Common.Utils.WeaponSystem.Runtime.Configuration
+namespace Common.Utils.WeaponSystem.Runtime
 {
     public class BuildContext
     {

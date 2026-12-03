@@ -1,26 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Common.Utils.BulletSystem.External;
+using Common.Utils.BulletSystem.Example;
 using Common.Utils.BulletSystem.Runtime;
-using Common.Utils.BulletSystem.Runtime.BulletProvider;
 using Common.Utils.Equipment.Runtime;
 using Common.Utils.Items.Runtime;
-using Common.Utils.WeaponSystem.Example.AttackControlModes;
-using Common.Utils.WeaponSystem.Example.Components;
-using Common.Utils.WeaponSystem.Example.Configuration;
-using Common.Utils.WeaponSystem.Example.ControlModes;
-using Common.Utils.WeaponSystem.Example.Helpers;
-using Common.Utils.WeaponSystem.Example.ReloadControlMode;
-using Common.Utils.WeaponSystem.Example.Strategies;
-using Common.Utils.WeaponSystem.Example.WeaponChange;
 using Common.Utils.WeaponSystem.Runtime;
-using Common.Utils.WeaponSystem.Runtime.AttackControlMode;
-using Common.Utils.WeaponSystem.Runtime.AttackStrategies;
-using Common.Utils.WeaponSystem.Runtime.Configuration;
-using Common.Utils.WeaponSystem.Runtime.Helpers;
-using Common.Utils.WeaponSystem.Runtime.MediatorAdapters;
-using Common.Utils.WeaponSystem.Runtime.ReloadControlMode;
-using Common.Utils.WeaponSystem.Runtime.ReloadStrategies;
 using UnityEngine;
 
 //TODO: сделать конфиги и билдер для оружия
@@ -35,9 +19,9 @@ using UnityEngine;
 
 // нужен конфиг и билдер с апи "дай мне оружие, вот тебе конфиг"
 
-namespace Common.Utils.WeaponSystem.Example.Test
+namespace Common.Utils.WeaponSystem.Example
 {
-    public class WeaponTest : MonoBehaviour
+    public class MonoTest : MonoBehaviour
     {
         [SerializeField] private WeaponConfig _pistolConfig;
         [SerializeField] private WeaponConfig _uziConfig;

@@ -1,7 +1,7 @@
-using Common.Utils.WeaponSystem.Runtime.Configuration;
+using Common.Utils.WeaponSystem.Runtime;
 using UnityEngine;
 
-namespace Common.Utils.WeaponSystem.Example.Configuration
+namespace Common.Utils.WeaponSystem.Example
 {
     [CreateAssetMenu(menuName = "Weapons/Components/GunComponentConfig", fileName = "GunComponentConfig")]
     public class GunComponentConfig : WeaponComponentConfig

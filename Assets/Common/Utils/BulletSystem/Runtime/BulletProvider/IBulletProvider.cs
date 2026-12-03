@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Common.Utils.BulletSystem.Runtime.BulletProvider
+namespace Common.Utils.BulletSystem.Runtime
 {
     public interface IBulletProvider
     {

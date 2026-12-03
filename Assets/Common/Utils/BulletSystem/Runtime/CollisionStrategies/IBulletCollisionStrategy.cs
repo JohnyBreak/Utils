@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Common.Utils.BulletSystem.Runtime.CollisionStrategies
+namespace Common.Utils.BulletSystem.Runtime
 {
     public interface IBulletCollisionStrategy
     {

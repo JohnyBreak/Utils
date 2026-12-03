@@ -1,13 +1,8 @@
 using Common.Utils.Items.Runtime;
-using Common.Utils.WeaponSystem.Example.Components;
 using Common.Utils.WeaponSystem.Runtime;
-using Common.Utils.WeaponSystem.Runtime.AttackStrategies;
-using Common.Utils.WeaponSystem.Runtime.Components;
-using Common.Utils.WeaponSystem.Runtime.Helpers;
-using Common.Utils.WeaponSystem.Runtime.MediatorAdapters;
 using UnityEngine;
 
-namespace Common.Utils.WeaponSystem.Example.Strategies
+namespace Common.Utils.WeaponSystem.Example
 {
     public class ShotgunShootStrategy : IAttackStrategy
     {

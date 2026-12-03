@@ -1,4 +1,4 @@
-namespace Common.Utils.BulletSystem.Runtime.MoveStrategies
+namespace Common.Utils.BulletSystem.Runtime
 {
     public interface IBulletMoveStrategy
     {

@@ -1,6 +1,6 @@
 using Common.Utils.Items.Runtime.Components;
 
-namespace Common.Utils.WeaponSystem.Runtime.Configuration
+namespace Common.Utils.WeaponSystem.Runtime
 {
     public interface IComponentFactory
     {
