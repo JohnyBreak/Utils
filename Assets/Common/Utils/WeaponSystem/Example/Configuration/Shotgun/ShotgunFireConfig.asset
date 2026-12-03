@@ -9,10 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 11c5369cb10d6d34e9af701958be25b2, type: 3}
-  m_Name: PistolBulletConfig
-  m_EditorClassIdentifier: Assembly-CSharp::Common.Utils.BulletSystem.Runtime.BulletConfig
-  Type: 0
-  MaxDistance: 100
-  Speed: 15
-  Damage: 5
+  m_Script: {fileID: 11500000, guid: 5782988a21f54f2e8a46fe85ca9b2597, type: 3}
+  m_Name: ShotgunFireConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Common.Utils.WeaponSystem.Runtime.Configuration.ShotgunFireConfig
+  FireRate: 0.5
+  Pellets: 15
+  SpreadAngle: 15

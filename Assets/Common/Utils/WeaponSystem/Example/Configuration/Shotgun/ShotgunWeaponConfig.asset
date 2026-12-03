@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ac9b2afee0bff1e4a8294abd133b37f2, type: 3}
-  m_Name: PistolWeaponConfig
+  m_Name: ShotgunWeaponConfig
   m_EditorClassIdentifier: Assembly-CSharp::Common.Utils.WeaponSystem.Runtime.Configuration.WeaponConfig
   Components:
   - {fileID: 11400000, guid: 56a5d6e4d02ccb147bb322f6db119696, type: 2}
-  - {fileID: 11400000, guid: 5484b04629025074f8a6153265c8613f, type: 2}
-  - {fileID: 11400000, guid: 9e4e6046409f95442b4331d08fb687c9, type: 2}
-  - {fileID: 11400000, guid: ddf74364db020a34bacae70294f0e429, type: 2}
+  - {fileID: 11400000, guid: 618e62dd75c39c1499f409100bbc3043, type: 2}
+  - {fileID: 11400000, guid: 2d0a4ed607bab374b9864b26ad0891aa, type: 2}
+  - {fileID: 11400000, guid: d64c5514d3b30a8478ec135306eca0bb, type: 2}

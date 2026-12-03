@@ -9,8 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
-  m_Name: ShotgunBulletMagazineConfig
-  m_EditorClassIdentifier: Assembly-CSharp:Common.Utils.WeaponSystem.Runtime.Configuration:BulletMagazineConfig
-  Bullet: {fileID: 11400000, guid: bff8c1ece9def8d479d7d50e13bf8b45, type: 2}
-  Capacity: 4
+  m_Script: {fileID: 11500000, guid: ed7bf10fbebd4d1b99e9b4593fac4a74, type: 3}
+  m_Name: SimpleReloadConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Common.Utils.WeaponSystem.Runtime.Configuration.SimpleReloadConfig
+  ReloadTime: 1.5

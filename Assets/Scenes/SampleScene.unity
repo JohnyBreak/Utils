@@ -161,11 +161,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72ecf9c7a7af6d747b427a9fdda23565, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Common.Utils.WeaponSystem.Test.WeaponTest
+  _pistolConfig: {fileID: 11400000, guid: afd0c7a9523953748aa054471b0b9347, type: 2}
+  _uziConfig: {fileID: 11400000, guid: 9178ee33ecfeb8944a0f1e0333bc4673, type: 2}
+  _shotgunConfig: {fileID: 11400000, guid: 63e15f6779b1aec4b876bbf7b4006f92, type: 2}
   _input: {fileID: 21585553}
   _weaponView: {fileID: 2059831190}
   _bulletView: {fileID: 1207056095}
   _cameraT: {fileID: 1754301752}
-  _fireRate: 0.1
+  _pistolFireRate: 0.2
+  _uziFireRate: 0.1
 --- !u!4 &21585555
 Transform:
   m_ObjectHideFlags: 0
@@ -423,7 +427,7 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 410087039}
   m_Enabled: 1
-  serializedVersion: 12
+  serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 2
@@ -475,7 +479,7 @@ Light:
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShadowRadius: 0
+  m_ShapeRadius: 0
   m_ShadowAngle: 0
   m_LightUnit: 1
   m_LuxAtDistance: 1

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac9b2afee0bff1e4a8294abd133b37f2, type: 3}
+  m_Name: PistolWeaponConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Common.Utils.WeaponSystem.Runtime.Configuration.WeaponConfig
+  Components:
+  - {fileID: 11400000, guid: 2d0a4ed607bab374b9864b26ad0891aa, type: 2}
+  - {fileID: 11400000, guid: d64c5514d3b30a8478ec135306eca0bb, type: 2}
+  - {fileID: 11400000, guid: 618e62dd75c39c1499f409100bbc3043, type: 2}
+  - {fileID: 11400000, guid: 6e70db67359a8fb41a87015074325a23, type: 2}

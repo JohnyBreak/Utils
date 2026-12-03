@@ -9,7 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
-  m_Name: PistolSimpleReloadConfig
-  m_EditorClassIdentifier: Assembly-CSharp:Common.Utils.WeaponSystem.Runtime.Configuration:SimpleReloadConfig
-  ReloadTime: 1.5
+  m_Script: {fileID: 11500000, guid: 11c5369cb10d6d34e9af701958be25b2, type: 3}
+  m_Name: BulletConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Common.Utils.BulletSystem.Runtime.BulletConfig
+  Type: 0
+  MaxDistance: 100
+  Speed: 15
+  Damage: 5

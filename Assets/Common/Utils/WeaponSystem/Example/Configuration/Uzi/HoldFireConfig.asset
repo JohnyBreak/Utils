@@ -9,9 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
-  m_Name: ShotgunFireConfig
-  m_EditorClassIdentifier: Assembly-CSharp:Common.Utils.WeaponSystem.Runtime.Configuration:ShotgunFireConfig
-  FireRate: 0.5
-  Pellets: 15
-  SpreadAngle: 15
+  m_Script: {fileID: 11500000, guid: 351440b26e9447b2ac2d4caae4ffbcc9, type: 3}
+  m_Name: HoldFireConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Common.Utils.WeaponSystem.Runtime.Configuration.HoldFireConfig
+  FireRate: 0.1
