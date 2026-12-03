@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
-using Common.Utils.BulletSystem.External;
+using Common.Utils.BulletSystem.Runtime;
+using Common.Utils.BulletSystem.Runtime.BulletProvider;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Common.Utils.BulletSystem.Runtime.BulletProvider
+namespace Common.Utils.BulletSystem.External
 {
     public class BulletProvider : IBulletProvider
     {
@@ -40,7 +41,7 @@ namespace Common.Utils.BulletSystem.Runtime.BulletProvider
 
         public void Release(IBullet bullet)
         {
-            Object.Destroy(bullet.GetView().gameObject);
+            Object.Destroy(bullet.GetView().GameObject);
             bullet.Expire();
         }
     }

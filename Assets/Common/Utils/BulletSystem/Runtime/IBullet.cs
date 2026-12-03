@@ -1,4 +1,3 @@
-using Common.Utils.BulletSystem.External;
 using UnityEngine;
 
 namespace Common.Utils.BulletSystem.Runtime
@@ -9,7 +8,7 @@ namespace Common.Utils.BulletSystem.Runtime
         // в эту сущность перенести тип пули, обычная, разрывная, скоростная и тд
         // что-то еще хотел в эту сущность добавить, забыл...
         BulletType GetBulletType();
-        BulletView GetView();
+        IBulletView GetView();
         Vector3 GetPreviousPosition();
         Vector3 GetCurrentPosition();
         void UpdatePreviousPosition();

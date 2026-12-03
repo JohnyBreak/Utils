@@ -1,6 +1,8 @@
+using Common.Utils.BulletSystem.Runtime;
+using Common.Utils.BulletSystem.Runtime.MoveStrategies;
 using UnityEngine;
 
-namespace Common.Utils.BulletSystem.Runtime.MoveStrategies
+namespace Common.Utils.BulletSystem.External
 {
     public class SimpleBulletMoveStrategy : IBulletMoveStrategy
     {

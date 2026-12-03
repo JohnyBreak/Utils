@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using Common.Utils.BulletSystem.Runtime;
+using Common.Utils.BulletSystem.Runtime.CollisionStrategies;
 using UnityEngine;
 
-namespace Common.Utils.BulletSystem.Runtime.CollisionStrategies
+namespace Common.Utils.BulletSystem.External
 {
     public class CollisionStrategyDecorator : IBulletCollisionStrategy
     {

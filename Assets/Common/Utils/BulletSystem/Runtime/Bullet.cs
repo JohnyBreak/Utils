@@ -1,4 +1,3 @@
-using Common.Utils.BulletSystem.External;
 using UnityEngine;
 
 namespace Common.Utils.BulletSystem.Runtime
@@ -9,7 +8,7 @@ namespace Common.Utils.BulletSystem.Runtime
         private float _maxDistance;
         private float _traveledDistance;
         private bool _needExpire;
-        private BulletView _view;
+        private IBulletView _view;
         private Vector3 _previousPosition;
         private Vector3 _currentPosition;
         private Vector3 _velocity;
@@ -19,7 +18,7 @@ namespace Common.Utils.BulletSystem.Runtime
             BulletDefinition definition, 
             Vector3 shotPosition, 
             Vector3 direction,
-            BulletView view)
+            IBulletView view)
         {
             _type = definition.Type;
             _maxDistance = definition.MaxDistance;
@@ -43,7 +42,7 @@ namespace Common.Utils.BulletSystem.Runtime
             return _type;
         }
 
-        public BulletView GetView()
+        public IBulletView GetView()
         {
             return _view;
         }
@@ -65,7 +64,7 @@ namespace Common.Utils.BulletSystem.Runtime
 
         public void UpdatePreviousPosition()
         {
-            _previousPosition = _view.transform.position;
+            _previousPosition = _view.Position;
         }
 
         public Vector3 GetVelocity()
@@ -75,7 +74,7 @@ namespace Common.Utils.BulletSystem.Runtime
 
         public void UpdateViewPosition()
         {
-            _view.transform.position = _currentPosition;
+            _view.Position = _currentPosition;
         }
 
         public void Expire()
