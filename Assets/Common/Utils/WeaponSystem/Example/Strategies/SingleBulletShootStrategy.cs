@@ -39,8 +39,7 @@ namespace Common.Utils.WeaponSystem.Example.Strategies
             {
                 return;
             }
-            // создать recoilService чтобы корректировать разброс
-            // при смене оружия разброс сбрасывается
+            
             BulletMagazine magazine = (BulletMagazine)magazineComponent;
             IShootComponent shoot = (IShootComponent)shootComponent;
             

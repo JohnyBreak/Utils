@@ -66,7 +66,7 @@ namespace Common.Utils.WeaponSystem.Example.Strategies
             _lastShotTime = Time.time;
         }
 
-        private void Shoot(int bulletsAmount, BulletConfig config, float spreadAngle)
+        private void Shoot(int bulletsAmount, BulletDefinition definition, float spreadAngle)
         {
             var direction = _aimDirection.GetDirection();
             
@@ -76,7 +76,7 @@ namespace Common.Utils.WeaponSystem.Example.Strategies
                 ShotInfo shotInfo = ShotInfo.SingleShot(
                     _positionProvider.Get(),
                     pelletDir,
-                    config);
+                    definition);
             
                 _adapter.OnShot(shotInfo);
             }

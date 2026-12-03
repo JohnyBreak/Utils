@@ -5,20 +5,20 @@ namespace Common.Utils.WeaponSystem.Runtime.Components
 {
     public class BulletMagazine : IItemComponent
     {
-        private readonly BulletConfig _config;
+        private readonly BulletDefinition _definition;
         private readonly int _capacity;
         private int _current;
         
-        public BulletMagazine(BulletConfig config, int capacity)
+        public BulletMagazine(BulletDefinition definition, int capacity)
         {
-            _config = config;
+            _definition = definition;
             _capacity = capacity;
             _current = _capacity;
         }
         
-        public BulletConfig GetBulletConfig()
+        public BulletDefinition GetBulletConfig()
         {
-            return _config;
+            return _definition;
         }
         
         public int GetCapacity()

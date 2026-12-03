@@ -7,19 +7,19 @@ namespace Common.Utils.WeaponSystem.Runtime
     {
         public Vector3 ShotPosition;
         public Vector3 Direction;
-        public BulletConfig Config;
+        public BulletDefinition Definition;
         public int BulletAmount;
 
         public static ShotInfo SingleShot(
             Vector3 shotPosition,
             Vector3 direction,
-            BulletConfig config)
+            BulletDefinition definition)
         {
             return new ShotInfo()
             {
                 ShotPosition = shotPosition, 
                 Direction = direction,
-                Config = config,
+                Definition = definition,
                 BulletAmount = 1
             }; 
         }
@@ -27,14 +27,14 @@ namespace Common.Utils.WeaponSystem.Runtime
         public static ShotInfo ManyBulletShot(
             Vector3 shotPosition,
             Vector3 direction,
-            BulletConfig config,
+            BulletDefinition definition,
             int bulletAmount)
         {
             return new ShotInfo()
             {
                 ShotPosition = shotPosition,
                 Direction = direction,
-                Config = config,
+                Definition = definition,
                 BulletAmount = bulletAmount
             }; 
         }

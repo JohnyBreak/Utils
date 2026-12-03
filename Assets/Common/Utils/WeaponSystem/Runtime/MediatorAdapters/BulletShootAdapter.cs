@@ -14,10 +14,14 @@ namespace Common.Utils.WeaponSystem.Runtime.MediatorAdapters
 
         public void OnShot(ShotInfo info)
         {
+            // создать recoilService чтобы корректировать разброс
+            // надо присылать сюда рекоил инфо
+            // при смене оружия разброс сбрасывается
+            
             BulletInfo bulletInfo = BulletInfo.ManyBulletShot(
                 info.ShotPosition,
                 info.Direction,
-                info.Config,
+                info.Definition,
                 info.BulletAmount);
             _bulletSystem.HandleBullet(bulletInfo);
         }

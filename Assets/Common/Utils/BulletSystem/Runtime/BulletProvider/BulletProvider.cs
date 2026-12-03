@@ -16,13 +16,13 @@ namespace Common.Utils.BulletSystem.Runtime.BulletProvider
         }
 
         public IBullet Get(
-            BulletConfig config, 
+            BulletDefinition definition, 
             Vector3 shotPosition, 
             Vector3 direction)
         {
-            if (!_viewPrefabsMap.TryGetValue(config.Type, out var prefab))
+            if (!_viewPrefabsMap.TryGetValue(definition.Type, out var prefab))
             {
-                throw new Exception($"No view for {config.Type} bullet type");
+                throw new Exception($"No view for {definition.Type} bullet type");
             }
             
             var bullet = new Bullet();
@@ -30,7 +30,7 @@ namespace Common.Utils.BulletSystem.Runtime.BulletProvider
             newBulletView.transform.forward = direction;
             
             bullet.Initialize(
-                config, 
+                definition, 
                 shotPosition, 
                 direction, 
                 newBulletView);

@@ -23,7 +23,7 @@ namespace Common.Utils.WeaponSystem.Example.Strategies
             mag.Fill(RequestBullets(mag.GetBulletConfig(), mag.GetCapacity()));
         }
         
-        private int RequestBullets(BulletConfig def, int amount)
+        private int RequestBullets(BulletDefinition def, int amount)
         {
             //TODO
             //у инвентаря запросить кол-во патронов определенного типа,

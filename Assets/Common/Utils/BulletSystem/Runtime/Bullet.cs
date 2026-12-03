@@ -16,16 +16,16 @@ namespace Common.Utils.BulletSystem.Runtime
         private float _damage;
 
         public void Initialize(
-            BulletConfig config, 
+            BulletDefinition definition, 
             Vector3 shotPosition, 
             Vector3 direction,
             BulletView view)
         {
-            _type = config.Type;
-            _maxDistance = config.MaxDistance;
+            _type = definition.Type;
+            _maxDistance = definition.MaxDistance;
             _view = view;
-            _velocity = direction * config.Speed;
-            _damage = config.Damage;
+            _velocity = direction * definition.Speed;
+            _damage = definition.Damage;
             
             _previousPosition = shotPosition;
             _currentPosition = shotPosition;

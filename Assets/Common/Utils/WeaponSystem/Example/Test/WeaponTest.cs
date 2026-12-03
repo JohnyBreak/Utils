@@ -16,16 +16,33 @@ using Common.Utils.WeaponSystem.Example.WeaponChange;
 using Common.Utils.WeaponSystem.Runtime.AttackControlMode;
 using Common.Utils.WeaponSystem.Runtime.AttackStrategies;
 using Common.Utils.WeaponSystem.Runtime.Components;
+using Common.Utils.WeaponSystem.Runtime.Configuration;
 using Common.Utils.WeaponSystem.Runtime.Helpers;
 using Common.Utils.WeaponSystem.Runtime.MediatorAdapters;
 using Common.Utils.WeaponSystem.Runtime.ReloadControlMode;
 using Common.Utils.WeaponSystem.Runtime.ReloadStrategies;
 using UnityEngine;
 
+//TODO: сделать конфиги и билдер для оружия
+// первая итерация:
+// есть оружие и кол-во патронов для них, ну и тип патронов,
+// как оружие можно держать, в одной руке, в двух, парой
+// второй итерацией можно добавить модификации
+// уменьшение разброса, увеличение магазина,
+// ускорение перезарядки, повышение скорострельности,
+// смена типа стрельбы: с полуавтомата на атомат, например как тек-9 или глок
+// третья итерация: визуал, менять шкурки стволов
+
+// нужен конфиг и билдер с апи "дай мне пушку, вот тебе конфиг"
+
 namespace Common.Utils.WeaponSystem.Example.Test
 {
     public class WeaponTest : MonoBehaviour
     {
+        [SerializeField] private WeaponConfig _pistolConfig;
+        [SerializeField] private WeaponConfig _uziConfig;
+        [SerializeField] private WeaponConfig _shotgunConfig;
+        
         [SerializeField] private InputAdapter _input;
         [SerializeField] private WeaponView _weaponView;
         [SerializeField] private BulletView _bulletView;
@@ -90,8 +107,12 @@ namespace Common.Utils.WeaponSystem.Example.Test
                 shootPositionProvider,
                 fireRateValidator);
             
-            BulletConfig config = new BulletConfig(BulletType.Simple, 100, 15, 15);
-            BulletConfig ShotgunBarrelConfig = new BulletConfig(BulletType.Simple, 100, 15, 5);
+            BulletDefinition definition = new BulletDefinition(BulletType.Simple, 100, 15, 15);
+            BulletDefinition shotgunBarrelDefinition = new BulletDefinition(
+                BulletType.Simple, 
+                100, 
+                15, 
+                5);
 
             var attackersMap = new Dictionary<Type, IAttackControlMode>()
             {
@@ -129,32 +150,45 @@ namespace Common.Utils.WeaponSystem.Example.Test
             
             _weaponChangeMediator = new WeaponChangeMediator(_equipment, listeners);
             
-            _pistol = new Item(
-                new List<IItemComponent>()
-                {
-                    new GunComponent(),
-                    new SingleClickShootComponent(_pistolFireRate),
-                    new SimpleReloadComponent(),
-                    new BulletMagazine(config, 10)
-                });
+            WeaponBuilder weaponBuilder =
+                new WeaponBuilder()
+                    .Register(typeof(GunComponentConfig), new GunFactory())
+                    .Register(typeof(SingleClickFireConfig), new SingleClickFireFactory())
+                    .Register(typeof(HoldFireConfig), new HoldFireFactory())
+                    .Register(typeof(ShotgunFireConfig), new ShotgunFireFactory())
+                    .Register(typeof(SimpleReloadConfig), new SimpleReloadFactory())
+                    .Register(typeof(BulletMagazineConfig), new BulletMagazineFactory());
+
+            _pistol = weaponBuilder.Build(_pistolConfig);
+            _uzi = weaponBuilder.Build(_uziConfig);
+            _shotgun = weaponBuilder.Build(_shotgunConfig);
             
-            _uzi = new Item(
-                new List<IItemComponent>()
-                {
-                    new GunComponent(),
-                    new HoldShootComponent(_uziFireRate),
-                    new SimpleReloadComponent(),
-                    new BulletMagazine(config, 45)
-                });
-            
-            _shotgun = new Item(
-                new List<IItemComponent>()
-                {
-                    new GunComponent(),
-                    new ShotgunShootComponent(15, _pistolFireRate, 15),
-                    new SimpleReloadComponent(),
-                    new BulletMagazine(ShotgunBarrelConfig, 4)
-                });
+            // _pistol = new Item(
+            //     new List<IItemComponent>()
+            //     {
+            //         new GunComponent(),
+            //         new SingleClickShootComponent(_pistolFireRate),
+            //         new SimpleReloadComponent(),
+            //         new BulletMagazine(definition, 10)
+            //     });
+            //
+            // _uzi = new Item(
+            //     new List<IItemComponent>()
+            //     {
+            //         new GunComponent(),
+            //         new HoldShootComponent(_uziFireRate),
+            //         new SimpleReloadComponent(),
+            //         new BulletMagazine(definition, 45)
+            //     });
+            //
+            // _shotgun = new Item(
+            //     new List<IItemComponent>()
+            //     {
+            //         new GunComponent(),
+            //         new ShotgunShootComponent(15, _pistolFireRate, 15),
+            //         new SimpleReloadComponent(),
+            //         new BulletMagazine(shotgunBarrelDefinition, 4)
+            //     });
         }
 
         private void Update()

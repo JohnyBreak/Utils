@@ -18,7 +18,7 @@ namespace Common.Utils.BulletSystem.Runtime
         public void HandleBullet(BulletInfo info)
         {
             var bullet = _bulletProvider.Get(
-                info.Config,
+                info.Definition,
                 info.ShotPosition,
                 info.Direction);
             _bulletsBehaviour.RegisterBullet(bullet);
