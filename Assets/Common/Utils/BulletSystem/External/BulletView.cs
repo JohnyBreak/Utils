@@ -10,7 +10,13 @@ namespace Common.Utils.BulletSystem.External
             get => transform.position;
             set => transform.position = value;
         }
-
+        
+        public Vector3 Forward
+        {
+            get => transform.forward;
+            set => transform.forward = value;
+        }
+        
         public GameObject GameObject => gameObject;
     }
 }
